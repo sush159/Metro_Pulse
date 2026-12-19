@@ -86,39 +86,6 @@ An iPhone generally cannot advertise an arbitrary BLE local name through a
 standard user-facing setting, so use a compatible Android phone or a dedicated
 BLE advertiser if the friend's phone is an iPhone.
 
-## Run on an Android phone
-
-Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/app/apikey).
-From the project directory, create a file named `local_secrets.json` with this
-content, replacing the sample value with your Gemini key:
-
-```json
-{
-  "GEMINI_API_KEY": "paste-your-key-between-these-quotes"
-}
-```
-
-This file is listed in `.gitignore`, so it will not be included in normal Git
-commits. Connect the phone with USB debugging enabled and run either command
-from the project directory in PowerShell:
-
-```powershell
-flutter run --dart-define-from-file=local_secrets.json
-```
-
-To create an APK instead:
-
-```powershell
-flutter build apk --debug --dart-define-from-file=local_secrets.json
-```
-
-Without a key, the Charminar route flow, local stop matching, GPS cues, and BLE
-handling remain available; Gemini assistance and other-destination route
-suggestions require the key. Do not share `local_secrets.json` or the resulting
-APK. Build-time keys can still be extracted from a distributed APK, so this
-method is suitable for local development/testing, not for protecting a key in a
-public release. Do not paste the key into chat or Dart source code.
-
 ## Hyderabad bus-stop data
 
 `assets/data/hyderabad_bus_stops.csv` is the “Hyderabad Bus Stops” CSV hosted by
